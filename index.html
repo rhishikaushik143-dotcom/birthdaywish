@@ -59,7 +59,9 @@ c+=at(128,28,.55,35,.3,lily(n))+at(28,135,.55,-60,.45,lily(n))+at(52,55,.8,-35,.
 for(const t of['','translate(400 0) scale(-1 1)','translate(0 800) scale(1 -1)','translate(400 800) scale(-1 -1)'])o+=`<g transform="${t}"><g transform="scale(1.25)">${c}</g></g>`;
 svg.setAttribute('viewBox','0 0 400 800');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.innerHTML=o}
 document.querySelectorAll('.bq').forEach(draw);
-$('open').onclick=()=>{const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});$('gift').style.display='none';$('party').style.display='block';$('party').className='show';scrollTo(0,0)};
+function tune(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();let t=a.currentTime+.3;
+for(const[f,b]of[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,3]]){const d=b*.5,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);t+=d}}
+$('open').onclick=()=>{tune();const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});$('gift').style.display='none';$('party').style.display='block';$('party').className='show';scrollTo(0,0)};
 $('cake').onclick=()=>{$('cake').classList.add('out');$('msg').textContent='Wish sent! May this year bring you great health, lots of smiles and beautiful memories.'};
 </script>
 </body></html>
