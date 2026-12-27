@@ -59,7 +59,7 @@ c+=at(128,28,.55,35,.3,lily(n))+at(28,135,.55,-60,.45,lily(n))+at(52,55,.8,-35,.
 for(const t of['','translate(400 0) scale(-1 1)','translate(0 800) scale(1 -1)','translate(400 800) scale(-1 -1)'])o+=`<g transform="${t}"><g transform="scale(1.25)">${c}</g></g>`;
 svg.setAttribute('viewBox','0 0 400 800');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.innerHTML=o}
 document.querySelectorAll('.bq').forEach(draw);
-$('open').onclick=()=>{$('gift').style.display='none';$('party').style.display='block';$('party').className='show';scrollTo(0,0)};
+$('open').onclick=()=>{const d=document.documentElement;if(d.requestFullscreen)d.requestFullscreen().catch(()=>{});$('gift').style.display='none';$('party').style.display='block';$('party').className='show';scrollTo(0,0)};
 $('cake').onclick=()=>{$('cake').classList.add('out');$('msg').textContent='Wish sent! May this year bring you great health, lots of smiles and beautiful memories.'};
 </script>
 </body></html>
